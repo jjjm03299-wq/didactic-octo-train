@@ -1,0 +1,12 @@
+{
+  "cards": [
+    {
+      "card_number": "4242424242424242",
+      "expiry_month": "12",
+      "expiry_year": "2028",
+      "cvv": "123",
+      "zip_code": "90210",
+      "cardholder_name": "Test User"
+    }
+  ]
+}
