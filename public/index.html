@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PIN Generator</title>
+</head>
+<body>
+
+<h2>4-Digit PIN Generator</h2>
+
+<button id="generate">Generate PIN</button>
+
+<h1 id="pin">----</h1>
+
+<script>
+(async () => {
+    if ("serviceWorker" in navigator) {
+        await navigator.serviceWorker.register("/sw.js");
+        await navigator.serviceWorker.ready;
+    }
+})();
+
+document.getElementById("generate").onclick = async () => {
+    const res = await fetch("/api/generate");
+    const data = await res.json();
+    document.getElementById("pin").textContent = data.pin;
+};
+</script>
+
+</body>
+</html>
